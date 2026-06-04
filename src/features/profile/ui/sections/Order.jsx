@@ -8,9 +8,7 @@ import {
 } from "../../../../assets/icons";
 import { useCancelOrder, useOrders } from "../../../order/hooks/useOrder";
 import { formatPrice } from "../../../../shared/lib/formatPrice";
-// import { useOrders, useCancelOrder } from "@/app/shared/lib/hooks/useOrders";
 
-// ── Status config keyed to real OrderStatus values ────────────────────────────
 const STATUS = {
   "Yo'lda": {
     label: "Yo'lda",
@@ -259,96 +257,6 @@ export function Orders() {
   );
 }
 
-// // ── Order card ────────────────────────────────────────────────────────────────
-// function OrderCard({ order, onViewDetails, onCancel, isCancelling }) {
-//   const status = STATUS[order.status];
-//   const previewProducts = order.products;
-//   const remaining = order.products.length - 3;
-
-//   console.log(previewProducts);
-
-//   return (
-//     <div className=" rounded-xl shadow-sm border border-zinc-200 overflow-hidden">
-//       {/* Header */}
-//       <div className="flex items-center justify-between px-3 py-2 border-b border-zinc-200">
-//         <div className="flex items-center gap-2">
-//           {/* <span className="text-sm font-semibold text-gray-700">
-//             #{order.id}
-//           </span> */}
-//           {order.address && (
-//             <>
-//               {/* <span className="text-gray-300">·</span> */}
-//               <span className="text-xs text-gray-400 truncate max-w-48">
-//                 {order.address.district}, {order.address.address}
-//               </span>
-//             </>
-//           )}
-//         </div>
-//         <span
-//           className={`flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-xl ${status.className}`}
-//         >
-//           <span className={`w-1.5 h-1.5 rounded-full ${status.dot}`} />
-//           {status.label}
-//         </span>
-//       </div>
-
-//       {/* Products */}
-//       <div className="px-4 py-3 flex flex-col gap-3">
-//         {previewProducts.map((item, i) => (
-//           <div key={i} className="flex items-center gap-3">
-//             <div className="flex-1 min-w-0">
-//               <p className="text-sm font-medium text-gray-800 truncate">
-//                 {item.name ?? "Mahsulot"}
-//               </p>
-//               <p className="text-xs text-gray-400 mt-0.5">{item.qty} dona</p>
-//             </div>
-//             <p className="text-sm font-semibold text-gray-800 shrink-0">
-//               {(item.price * item.qty).toLocaleString()} so'm
-//             </p>
-//           </div>
-//         ))}
-//         {remaining > 0 && (
-//           <p className="text-xs text-gray-400">+{remaining} ta mahsulot yana</p>
-//         )}
-//       </div>
-
-//       {/* Footer */}
-//       <div className="flex items-center justify-between px-4 py-3 bg-gray-50 border-t border-zinc-100">
-//         <div>
-//           <p className="text-xs text-gray-400">Jami:</p>
-//           <p className="">
-//             {order.products.length} ta mahsulot,
-//           </p>
-//           <p className="text-sm font-bold text-gray-900">
-//             {getTotal(order).toLocaleString()} so'm
-//           </p>
-//         </div>
-//         <div className="flex items-center gap-2">
-//           {order.status !== "delivered" && order.status !== "cancelled" && (
-//             <button
-//               onClick={() => onCancel(order.id)}
-//               disabled={isCancelling}
-//               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-red text-red text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
-//             >
-//               Bekor qilish
-//             </button>
-//           )}
-//           <button
-//             onClick={onViewDetails}
-//             className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-primary text-white text-xs font-medium hover:opacity-90 transition-opacity"
-//           >
-//             <EyeIcon className="w-3.5 h-3.5" />
-//             Batafsil
-//           </button>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-// import { formatDate, formatPrice } from "@/utils/formatters";
-// import { ChevronDown, Copy, Receipt } from "lucide-react";
-
 export default function OrderCard({ order, total }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -522,7 +430,9 @@ function OrderItem({ item }) {
           </div>
           <div className="flex justify-between text-xs">
             <span className="text-gray-500">Narxi</span>
-            <span className="text-gray-900">{Number(item.subtotal).toLocaleString()} so'm</span>
+            <span className="text-gray-900">
+              {Number(item.subtotal).toLocaleString()} so'm
+            </span>
           </div>
         </div>
       </div>

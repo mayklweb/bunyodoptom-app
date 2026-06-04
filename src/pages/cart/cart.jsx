@@ -33,7 +33,6 @@ function CartPage() {
   const { data: addresses } = useAddresses();
   const { data: market, isLoading } = useMarkets();
 
-  console.log(totalCount);
 
   const [selectedAddressId, setSelectedAddressId] = useState(null);
   const [paymentMethod, setPaymentMethod] = useState("cash");
