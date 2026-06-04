@@ -56,7 +56,6 @@ function FavoriteProducts() {
   const { data: products, isLoading, isError, isFetching } = useProducts();
   const { selectedProduct, openModal, closeModal, isOpen } = useUIStore();
 
-  console.log({ isLoading, isFetching });
 
   const filtred = useMemo(() => normalizeProducts(products), [products]);
   
