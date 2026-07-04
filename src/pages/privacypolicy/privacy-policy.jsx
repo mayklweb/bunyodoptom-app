@@ -1,11 +1,7 @@
 function PrivacyPolicy() {
   return (
     <main className="min-h-screen bg-white text-black px-6 py-20">
-<<<<<<< HEAD
-<header class="bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 text-white">
-=======
       <header class="bg-gradient-to-br from-brand-900 via-brand-700 to-brand-500 text-white">
->>>>>>> b9a1c4e (privacy)
         <div class="max-w-3xl mx-auto px-6 py-16 text-center">
           <div class="inline-flex items-center justify-center w-16 h-16 bg-white/15 rounded-2xl mb-6 text-3xl backdrop-blur-sm">
             🔒
@@ -362,9 +358,3 @@ function PrivacyPolicy() {
     </main>
   );
 }
-
-<<<<<<< HEAD
-export default PrivacyPolicy
-=======
-export default PrivacyPolicy;
->>>>>>> b9a1c4e (privacy)
