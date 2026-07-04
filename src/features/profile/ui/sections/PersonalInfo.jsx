@@ -190,7 +190,6 @@ function PersonalInfo({}) {
             aria-required="false"
             dir="ltr"
             data-slot="radio-group"
-            className=""
             tabindex="0"
             className="outline: none"
           >

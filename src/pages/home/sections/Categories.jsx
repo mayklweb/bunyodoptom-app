@@ -102,13 +102,13 @@ function Categories() {
             >
               {categories
                 .reverse()
-                .map(({ name, id }) => (
+                .map(({ name, image, id }) => (
                   <SwiperSlide key={id}>
                     <Link to={`/categories/${id}`}>
                       <div className="w-full  bg-white rounded-xl overflow-hidden shadow-md">
                         <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden">
                           <img
-                            src={`/images/${id}.jpeg`}
+                            src={`https://api.bunyodoptom.uz${image}`}
                             alt={name}
                             className="object-cover w-full h-full rounded-lg"
                           />
